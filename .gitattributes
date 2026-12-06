@@ -1,0 +1,5 @@
+# Fin de línea LF en todo el repo: los scripts y binarios del servidor corren en Linux
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary

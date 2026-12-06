@@ -1,0 +1,85 @@
+/* Tokens de color y elevación de FastVNC (ADR-032). Identidad técnica: neutros fríos,
+   acento verde azulado y tema oscuro por defecto. Tailwind los expone en app.css como
+   utilidades: bg-superficie, text-tenue, border-borde, bg-primario…
+   Contrastes verificados (WCAG AA ≥ 4,5:1 para texto) contra fondo y superficies. */
+
+/* ---------- Claro ---------- */
+:root {
+  /* Superficies */
+  --bg: #f4f7f8;
+  --surface: #ffffff;
+  --surface-2: #eaf0f1;
+  --border: #d3dde0;
+  --border-fuerte: #b5c4c9;
+
+  /* Texto */
+  --text: #0e171c;
+  --text-muted: #52626b;
+
+  /* Acento */
+  --primary: #0a7877;
+  --primary-hover: #086766;
+  --primary-contrast: #ffffff;
+  --primary-soft: #eef8f7;
+
+  /* Semánticos (distintos del acento: el verde de éxito no es el teal de la marca) */
+  --success: #1e7f45;
+  --warning: #9a5b00;
+  --danger: #c0313f;
+  --info: #1b68b5;
+
+  /* Propios del visor */
+  --overlay: rgb(4 10 13 / 0.6);
+  --lienzo-fondo: #000000;
+
+  /* Elevación: mínima; la separación la dan los bordes. */
+  --elevacion-sm: 0 1px 2px rgb(14 23 28 / 0.06);
+  --elevacion-md: 0 8px 24px rgb(14 23 28 / 0.12);
+}
+
+/* ---------- Oscuro ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1014;
+    --surface: #11181d;
+    --surface-2: #182128;
+    --border: #24303a;
+    --border-fuerte: #34444f;
+    --text: #e6edf0;
+    --text-muted: #8fa0aa;
+    --primary: #2dd4c4;
+    --primary-hover: #5ee3d6;
+    --primary-contrast: #06201e;
+    --primary-soft: #0f2e2d;
+    --success: #5fd38a;
+    --warning: #f2b04c;
+    --danger: #f2727f;
+    --info: #6cb4f5;
+    --overlay: rgb(0 0 0 / 0.65);
+    --elevacion-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+    --elevacion-md: 0 8px 24px rgb(0 0 0 / 0.55);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1014;
+  --surface: #11181d;
+  --surface-2: #182128;
+  --border: #24303a;
+  --border-fuerte: #34444f;
+  --text: #e6edf0;
+  --text-muted: #8fa0aa;
+  --primary: #2dd4c4;
+  --primary-hover: #5ee3d6;
+  --primary-contrast: #06201e;
+  --primary-soft: #0f2e2d;
+  --success: #5fd38a;
+  --warning: #f2b04c;
+  --danger: #f2727f;
+  --info: #6cb4f5;
+  --overlay: rgb(0 0 0 / 0.65);
+  --elevacion-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --elevacion-md: 0 8px 24px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}

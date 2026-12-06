@@ -1,0 +1,140 @@
+/* Entrada de estilos: Tailwind + tokens del proyecto. Solo colores de tokens:
+   la paleta por defecto de Tailwind se desactiva para no usar colores sueltos. */
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/google-sans-flex";
+@import "@fontsource-variable/ubuntu-sans";
+@import "@fontsource-variable/inter";
+@import "./tokens.css";
+@import "./acentos.css";
+
+@theme {
+  --color-*: initial;
+
+  /* Geist y Geist Mono van dentro de la app (sin depender de lo instalado en Windows). */
+  --font-sans: "Geist Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", Consolas, monospace;
+
+  /* Escala de la app (base 14 px con Normal). En rem, igual que el espaciado de Tailwind:
+     Ajustes → Tamaño cambia el font-size de html y todo escala en proporción.
+     Solo tamaño: el interlineado se hereda del body. */
+  --text-*: initial;
+  --text-2xs: 0.6875rem; /* 11 px */
+  --text-xs: 0.75rem; /* 12 px */
+  --text-sm: 0.8125rem; /* 13 px */
+  --text-base: 0.875rem; /* 14 px */
+  --text-md: 0.9375rem; /* 15 px */
+  --text-lg: 1.0625rem; /* 17 px */
+  --text-xl: 1.25rem; /* 20 px */
+
+  /* Radios contenidos: estética de herramienta, no de tarjeta blanda. */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+
+  --animate-giro: giro 0.7s linear infinite;
+  --animate-entrar: entrar 0.16s ease-out;
+
+  @keyframes giro {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+/* Los valores cambian con el tema y el acento: se leen de las variables en tiempo de ejecución. */
+@theme inline {
+  --color-fondo: var(--bg);
+  --color-superficie: var(--surface);
+  --color-superficie-2: var(--surface-2);
+  --color-borde: var(--border);
+  --color-borde-fuerte: var(--border-fuerte);
+  --color-texto: var(--text);
+  --color-tenue: var(--text-muted);
+  --color-primario: var(--primary);
+  --color-primario-hover: var(--primary-hover);
+  --color-primario-contraste: var(--primary-contrast);
+  --color-primario-suave: var(--primary-soft);
+  --color-exito: var(--success);
+  --color-advertencia: var(--warning);
+  --color-peligro: var(--danger);
+  --color-info: var(--info);
+  --color-overlay: var(--overlay);
+  --color-lienzo: var(--lienzo-fondo);
+
+  --shadow-sm: var(--elevacion-sm);
+  --shadow-md: var(--elevacion-md);
+}
+
+/* Personalización (Ajustes): los predeterminados no llevan atributo en html. */
+:root[data-tamano="compacto"] {
+  font-size: calc(16px * 13 / 14);
+}
+:root[data-tamano="grande"] {
+  font-size: calc(16px * 15 / 14);
+}
+/* Los rasgos ss01/cv11 son de Geist; en las demás fuentes cambiarían letras y cifras. */
+:root[data-fuente] {
+  --rasgos-fuente: normal;
+}
+:root[data-fuente="google-sans"] {
+  --font-sans: "Google Sans Flex Variable", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-fuente="ubuntu-sans"] {
+  --font-sans: "Ubuntu Sans Variable", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-fuente="inter"] {
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-fuente="sistema"] {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #raiz {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: var(--rasgos-fuente, "ss01", "cv11");
+  }
+
+  /* Cifras (IP, ms, fps, tamaños) en mono y con ancho fijo. */
+  .cifra {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}

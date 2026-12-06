@@ -1,0 +1,81 @@
+FastVNC Servidor para Linux
+===========================
+
+Permite ver y controlar este equipo, o una máquina virtual, desde FastVNC Visor en la
+red local. Un solo instalador con dos modos:
+
+  Escritorio   Muestra tu sesión gráfica X11. Se instala con tu usuario, sin sudo, y
+               arranca al iniciar sesión. No ve la pantalla de inicio de sesión ni la
+               de bloqueo.
+  VNC          Servicio del sistema que lee un servidor VNC: una VM de QEMU/libvirt,
+               Proxmox, Xen, wayvnc (Wayland), x11vnc, TigerVNC… Arranca con el equipo y
+               ve también el arranque y el login de la VM.
+
+Requisitos: Linux x86_64 con glibc 2.34 o superior (Ubuntu 22.04, Debian 12, Mint 21 o
+más nuevos). El modo VNC necesita systemd.
+
+Instalar
+--------
+  tar xzf fastvnc-servidor-linux.tar.gz
+  cd fastvnc-servidor-linux
+  ./instalar.sh                  detecta qué hay y te deja elegir
+  ./instalar.sh --simular        solo muestra lo detectado, sin cambiar nada
+
+  Directo, sin preguntas:
+  ./instalar.sh --escritorio                       (con tu usuario)
+  sudo ./instalar.sh --vnc 192.168.1.20:5900       (servicio que lee ese VNC)
+
+  Opcional: --escucha IP:5950 para fijar la IP y el puerto del visor; --monitor N en
+  modo escritorio para otro monitor.
+
+El instalador pide la contraseña del visor (y en modo VNC la del VNC de origen, si tiene),
+arranca el servidor y muestra la huella TLS: anótala, el visor la mostrará la primera vez.
+
+Video: si el equipo tiene GPU y las librerías de ffmpeg compatibles, usa la variante con
+GPU (fastvnc-servidor-gpu, VAAPI); si no, la de CPU (OpenH264). Lo decide solo.
+
+Descubrimiento en la red
+------------------------
+El servidor se anuncia en la red local (mDNS): FastVNC Visor lo muestra solo en «En la
+red», sin escribir la IP. Para no anunciarlo, agrega  anunciar = false  en servidor.toml.
+
+Actualizar
+----------
+Descarga el paquete nuevo y vuelve a ejecutar ./instalar.sh con el mismo modo (sudo en
+modo VNC). Conserva configuración, contraseñas y huella TLS.
+
+Varias VMs en el mismo equipo
+-----------------------------
+Cada VM tiene su propia instancia del servicio, en su propio puerto. Ejecuta el instalador
+con sudo y elige otra VM de la lista: crea la instancia con el nombre de la VM en el primer
+puerto libre (5951, 5952…). Por defecto comparte la huella y la contraseña de la primera.
+  sudo ./instalar.sh --listar                         ver las instancias
+  sudo ./instalar.sh --vnc 127.0.0.1:5901 --instancia win11
+  sudo ./desinstalar.sh --instancia win11 --purgar    quitar solo esa
+En el visor aparecen por separado, como «win11 (equipo)».
+
+Proxmox
+-------
+Proxmox no deja un VNC fijo por VM. Para una VM concreta (por ejemplo la 100):
+  qm set 100 --args '-vnc 127.0.0.1:77,password=on'     (puerto 5900 + 77 = 5977)
+Reinicia la VM, define su contraseña VNC desde el monitor de QEMU
+(qm monitor 100, y luego: set_password vnc CLAVE; se pierde al apagar la VM) y ejecuta:
+  sudo ./instalar.sh --vnc 127.0.0.1:5977
+
+Comandos útiles
+---------------
+  Modo escritorio:
+    ~/.local/bin/fastvnc-servidor estado --config ~/.config/fastvnc/servidor.toml
+    ~/.local/bin/fastvnc-servidor contrasena --config ~/.config/fastvnc/servidor.toml
+    Log: ~/.config/fastvnc/servidor.log
+  Modo VNC:
+    sudo runuser -u fastvnc -- fastvnc-servidor estado --config /etc/fastvnc/servidor.toml
+    sudo runuser -u fastvnc -- fastvnc-servidor contrasena --config /etc/fastvnc/servidor.toml
+    sudo systemctl restart fastvnc-servidor
+    Logs: journalctl -u fastvnc-servidor -f
+
+Desinstalar
+-----------
+  ./desinstalar.sh             modo escritorio
+  sudo ./desinstalar.sh        modo VNC
+  Con --purgar también borra configuración, certificado y contraseñas.

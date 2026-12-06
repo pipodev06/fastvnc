@@ -1,0 +1,10 @@
+{
+  "printWidth": 100,
+  "plugins": [
+    "prettier-plugin-tailwindcss"
+  ],
+  "tailwindStylesheet": "./src/compartido/estilos/app.css",
+  "tailwindFunctions": [
+    "cn"
+  ]
+}

@@ -1,0 +1,87 @@
+# Compila el visor para Linux y macOS y lo sube al release indicado.
+# Se ejecuta al publicar un release, o a mano con la etiqueta (por ejemplo v0.1.0).
+name: Visor para Linux y macOS
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      etiqueta:
+        description: "Etiqueta del release al que se suben los archivos (v0.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  ETIQUETA: ${{ github.event.release.tag_name || inputs.etiqueta }}
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.etiqueta }}
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
+            libssl-dev libxdo-dev patchelf build-essential
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/visor/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Compilar el visor
+        working-directory: apps/visor
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm tauri build --bundles deb,appimage
+      - name: Subir al release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${ETIQUETA#v}"
+          mkdir salida
+          cp target/release/bundle/deb/*.deb "salida/FastVNC-Visor_${version}_linux-x86_64.deb"
+          cp target/release/bundle/appimage/*.AppImage "salida/FastVNC-Visor_${version}_linux-x86_64.AppImage"
+          gh release upload "$ETIQUETA" salida/* --clobber
+
+  macos:
+    runs-on: macos-latest
+    # Sin probar: el visor usa WebCodecs y no hay un equipo macOS para verificarlo.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.etiqueta }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/visor/pnpm-lock.yaml
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Compilar el visor
+        working-directory: apps/visor
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm tauri build --bundles dmg
+      - name: Subir al release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${ETIQUETA#v}"
+          mkdir salida
+          cp target/release/bundle/dmg/*.dmg "salida/FastVNC-Visor_${version}_macos-arm64.dmg"
+          gh release upload "$ETIQUETA" salida/* --clobber

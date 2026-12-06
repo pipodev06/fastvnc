@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = [
+    "apps/visor/src-tauri",
+    "crates/protocolo",
+    "crates/servidor",
+    "crates/cliente",
+    "crates/portapapeles",
+    "crates/descubrimiento",
+    "crates/archivos",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+fastvnc-protocolo = { path = "crates/protocolo" }
+fastvnc-cliente = { path = "crates/cliente" }
+fastvnc-portapapeles = { path = "crates/portapapeles" }
+fastvnc-descubrimiento = { path = "crates/descubrimiento" }
+fastvnc-archivos = { path = "crates/archivos" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_bytes = "0.11"
+postcard = { version = "1.2.0", default-features = false, features = ["use-std"] }
+thiserror = "2"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time", "signal"] }
+rustls = { version = "0.23.48", default-features = false, features = ["ring", "std"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring"] }
+rcgen = "0.14.10"
+sha2 = "0.10"
+des = "0.9.0"
+argon2 = "0.6.0"
+toml = "0.9"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+# Menos información de depuración en debug: la carpeta target crece mucho menos y los
+# backtraces siguen mostrando archivo y línea.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+

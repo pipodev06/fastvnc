@@ -1,0 +1,27 @@
+[package]
+name = "fastvnc-cliente"
+description = "Conexión del visor FastVNC: TLS con huella fijada, saludo y autenticación"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+fastvnc-protocolo.workspace = true
+fastvnc-archivos.workspace = true
+tokio.workspace = true
+# Solo para `fastvnc-sonda --buscar`.
+fastvnc-descubrimiento.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+# Barrido de VNC: redes de las interfaces locales (la misma versión que usa mdns-sd).
+if-addrs = "0.15"
+
+[[bin]]
+name = "fastvnc-sonda"
+path = "src/bin/sonda.rs"
+
+[lints]
+workspace = true

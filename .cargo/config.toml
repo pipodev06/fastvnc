@@ -1,0 +1,4 @@
+# Runtime de C enlazado estáticamente en Windows: los .exe no dependen del
+# Visual C++ Redistributable en el equipo donde se instalan.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

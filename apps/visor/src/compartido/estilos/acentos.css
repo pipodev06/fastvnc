@@ -1,0 +1,174 @@
+/* Acentos opcionales (Ajustes → Acento). El verde azulado está en tokens.css.
+   Generado y verificado (contraste AA) con apps/visor/scripts/generar_acentos.py. */
+:root {
+  --muestra-verde-azulado: #0a7877;
+  --muestra-azul: #1d5fd1;
+  --muestra-violeta: #6a3fd4;
+  --muestra-dorado: #6b5a12;
+  --muestra-naranja: #ad4a0c;
+  --muestra-rosa: #bb2469;
+  --muestra-coral: #b53f2a;
+  --muestra-grafito: #2c3a42;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --muestra-verde-azulado: #2dd4c4;
+    --muestra-azul: #6ea8ff;
+    --muestra-violeta: #a98cfa;
+    --muestra-dorado: #d8c06e;
+    --muestra-naranja: #fb9a3c;
+    --muestra-rosa: #f472b6;
+    --muestra-coral: #ff8a6b;
+    --muestra-grafito: #d3dce0;
+  }
+}
+:root[data-theme="dark"] {
+  --muestra-verde-azulado: #2dd4c4;
+  --muestra-azul: #6ea8ff;
+  --muestra-violeta: #a98cfa;
+  --muestra-dorado: #d8c06e;
+  --muestra-naranja: #fb9a3c;
+  --muestra-rosa: #f472b6;
+  --muestra-coral: #ff8a6b;
+  --muestra-grafito: #d3dce0;
+}
+:root[data-acento="azul"] {
+  --primary: #1d5fd1;
+  --primary-hover: #184fae;
+  --primary-contrast: #ffffff;
+  --primary-soft: #edf3fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-acento="azul"]:not([data-theme="light"]) {
+    --primary: #6ea8ff;
+    --primary-hover: #94bfff;
+    --primary-contrast: #06162e;
+    --primary-soft: #11213b;
+  }
+}
+:root[data-acento="azul"][data-theme="dark"] {
+  --primary: #6ea8ff;
+  --primary-hover: #94bfff;
+  --primary-contrast: #06162e;
+  --primary-soft: #11213b;
+}
+:root[data-acento="violeta"] {
+  --primary: #6a3fd4;
+  --primary-hover: #5833b4;
+  --primary-contrast: #ffffff;
+  --primary-soft: #f3effd;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-acento="violeta"]:not([data-theme="light"]) {
+    --primary: #a98cfa;
+    --primary-hover: #c2affc;
+    --primary-contrast: #170c33;
+    --primary-soft: #211a3d;
+  }
+}
+:root[data-acento="violeta"][data-theme="dark"] {
+  --primary: #a98cfa;
+  --primary-hover: #c2affc;
+  --primary-contrast: #170c33;
+  --primary-soft: #211a3d;
+}
+:root[data-acento="dorado"] {
+  --primary: #6b5a12;
+  --primary-hover: #56480e;
+  --primary-contrast: #ffffff;
+  --primary-soft: #f6f2e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-acento="dorado"]:not([data-theme="light"]) {
+    --primary: #d8c06e;
+    --primary-hover: #e6d394;
+    --primary-contrast: #201a03;
+    --primary-soft: #2a2716;
+  }
+}
+:root[data-acento="dorado"][data-theme="dark"] {
+  --primary: #d8c06e;
+  --primary-hover: #e6d394;
+  --primary-contrast: #201a03;
+  --primary-soft: #2a2716;
+}
+:root[data-acento="naranja"] {
+  --primary: #ad4a0c;
+  --primary-hover: #913e0a;
+  --primary-contrast: #ffffff;
+  --primary-soft: #fcf0e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-acento="naranja"]:not([data-theme="light"]) {
+    --primary: #fb9a3c;
+    --primary-hover: #fcb46d;
+    --primary-contrast: #2a1302;
+    --primary-soft: #35220f;
+  }
+}
+:root[data-acento="naranja"][data-theme="dark"] {
+  --primary: #fb9a3c;
+  --primary-hover: #fcb46d;
+  --primary-contrast: #2a1302;
+  --primary-soft: #35220f;
+}
+:root[data-acento="rosa"] {
+  --primary: #bb2469;
+  --primary-hover: #9f1e59;
+  --primary-contrast: #ffffff;
+  --primary-soft: #fcedf4;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-acento="rosa"]:not([data-theme="light"]) {
+    --primary: #f472b6;
+    --primary-hover: #f799cb;
+    --primary-contrast: #2e0a1c;
+    --primary-soft: #381528;
+  }
+}
+:root[data-acento="rosa"][data-theme="dark"] {
+  --primary: #f472b6;
+  --primary-hover: #f799cb;
+  --primary-contrast: #2e0a1c;
+  --primary-soft: #381528;
+}
+:root[data-acento="coral"] {
+  --primary: #b53f2a;
+  --primary-hover: #993523;
+  --primary-contrast: #ffffff;
+  --primary-soft: #fcefeb;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-acento="coral"]:not([data-theme="light"]) {
+    --primary: #ff8a6b;
+    --primary-hover: #ffa78f;
+    --primary-contrast: #2e0f06;
+    --primary-soft: #3a1b13;
+  }
+}
+:root[data-acento="coral"][data-theme="dark"] {
+  --primary: #ff8a6b;
+  --primary-hover: #ffa78f;
+  --primary-contrast: #2e0f06;
+  --primary-soft: #3a1b13;
+}
+:root[data-acento="grafito"] {
+  --primary: #2c3a42;
+  --primary-hover: #1b252b;
+  --primary-contrast: #ffffff;
+  --primary-soft: #e8eef0;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-acento="grafito"]:not([data-theme="light"]) {
+    --primary: #d3dce0;
+    --primary-hover: #f2f6f7;
+    --primary-contrast: #0b1014;
+    --primary-soft: #1e272e;
+  }
+}
+:root[data-acento="grafito"][data-theme="dark"] {
+  --primary: #d3dce0;
+  --primary-hover: #f2f6f7;
+  --primary-contrast: #0b1014;
+  --primary-soft: #1e272e;
+}

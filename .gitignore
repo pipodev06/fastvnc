@@ -1,0 +1,22 @@
+# Rust
+target/
+
+# Node / frontend
+node_modules/
+dist/
+*.log
+
+# Tauri
+apps/visor/src-tauri/gen/
+
+# Secretos y configuración local
+.env
+.env.*
+*.pem
+*.key
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

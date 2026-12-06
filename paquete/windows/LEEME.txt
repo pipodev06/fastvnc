@@ -1,0 +1,38 @@
+﻿FastVNC Servidor para Windows
+==============================
+
+Permite ver y controlar este equipo desde FastVNC Visor en la red local.
+
+Instalar
+--------
+1. Abre PowerShell como administrador en esta carpeta.
+2. Ejecuta:
+     powershell -ExecutionPolicy Bypass -File .\instalar.ps1
+   Opcional: -Escucha 192.168.100.239:5950 para fijar la IP y el puerto.
+3. Escribe la contraseña que pedirá el visor (mínimo 8 caracteres).
+4. Anota la huella TLS que aparece al final: el visor la mostrará la primera vez.
+
+El servidor arranca solo al iniciar sesión con este usuario. Solo muestra el
+escritorio con la sesión abierta: no ve la pantalla de inicio de sesión, el
+bloqueo (Win+L) ni las ventanas de UAC.
+
+Cambiar la contraseña
+---------------------
+  & "C:\Program Files\FastVNC Servidor\fastvnc-servidor.exe" contrasena
+  Para aplicarla sin cerrar sesión:
+  Stop-Process -Name fastvnc-servidor-fondo; Start-ScheduledTask "FastVNC Servidor"
+
+Ver la huella o el estado
+-------------------------
+  & "C:\Program Files\FastVNC Servidor\fastvnc-servidor.exe" huella
+  & "C:\Program Files\FastVNC Servidor\fastvnc-servidor.exe" estado
+
+Archivos
+--------
+  Configuración, certificado y contraseña: %LOCALAPPDATA%\FastVNC
+  Log: %LOCALAPPDATA%\FastVNC\servidor.log
+
+Desinstalar
+-----------
+  powershell -ExecutionPolicy Bypass -File "C:\Program Files\FastVNC Servidor\desinstalar.ps1"
+  Con -Purgar también borra la configuración y la contraseña.

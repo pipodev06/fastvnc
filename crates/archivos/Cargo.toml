@@ -1,0 +1,15 @@
+[package]
+name = "fastvnc-archivos"
+description = "Envío y recepción de archivos entre el visor y el servidor (ADR-029 y ADR-030)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+fastvnc-protocolo.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

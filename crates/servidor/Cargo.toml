@@ -1,0 +1,75 @@
+[package]
+name = "fastvnc-servidor"
+description = "Servidor FastVNC: pantalla de origen (VNC de QEMU o el escritorio de Windows) hacia el visor con H.264"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "fastvnc-servidor"
+path = "src/main.rs"
+
+[dependencies]
+fastvnc-protocolo.workspace = true
+fastvnc-archivos.workspace = true
+fastvnc-portapapeles.workspace = true
+fastvnc-descubrimiento.workspace = true
+tokio.workspace = true
+# Ya es dependencia de tokio: solo se usa para el tamaño del buffer de envío.
+socket2 = "0.6.5"
+rustls.workspace = true
+tokio-rustls.workspace = true
+rcgen.workspace = true
+sha2.workspace = true
+des.workspace = true
+argon2.workspace = true
+serde.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+rpassword = "7"
+
+# Respaldo por CPU en todas las plataformas.
+openh264 = "0.9.10"
+
+[features]
+# Encoder VAAPI con ffmpeg (host KVM). Sin esta opción el binario de Linux no depende de
+# las bibliotecas de ffmpeg: es el que se reparte para escritorios (solo OpenH264).
+default = ["vaapi"]
+vaapi = ["dep:ffmpeg-next"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ffmpeg-next = { version = "9.1", default-features = false, features = ["codec", "format"], optional = true }
+# Captura y entrada del escritorio X11 (Rust puro, sin libxcb).
+x11rb = { version = "0.13.2", default-features = false, features = ["damage", "randr", "xfixes", "xtest"] }
+
+# Captura de pantalla (DXGI) y entrada (SendInput) en Windows.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+fastvnc-cliente.workspace = true
+
+[lints]
+workspace = true
