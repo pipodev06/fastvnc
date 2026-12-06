@@ -1220,7 +1220,7 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "fastvnc-archivos"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "fastvnc-protocolo",
  "sha2 0.10.9",
@@ -1229,7 +1229,7 @@ dependencies = [
 
 [[package]]
 name = "fastvnc-cliente"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "fastvnc-archivos",
  "fastvnc-descubrimiento",
@@ -1244,14 +1244,14 @@ dependencies = [
 
 [[package]]
 name = "fastvnc-descubrimiento"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "mdns-sd",
 ]
 
 [[package]]
 name = "fastvnc-portapapeles"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "arboard",
  "fastvnc-protocolo",
@@ -1260,7 +1260,7 @@ dependencies = [
 
 [[package]]
 name = "fastvnc-protocolo"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "postcard",
  "serde",
@@ -1271,7 +1271,7 @@ dependencies = [
 
 [[package]]
 name = "fastvnc-servidor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argon2",
  "des",
@@ -1300,7 +1300,7 @@ dependencies = [
 
 [[package]]
 name = "fastvnc-visor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "fastvnc-cliente",
  "fastvnc-descubrimiento",
