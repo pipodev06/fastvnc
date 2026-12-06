@@ -11,7 +11,7 @@ red local. Un solo instalador con dos modos:
                Proxmox, Xen, wayvnc (Wayland), x11vnc, TigerVNC… Arranca con el equipo y
                ve también el arranque y el login de la VM.
 
-Requisitos: Linux x86_64 con glibc 2.34 o superior (Ubuntu 22.04, Debian 12, Mint 21 o
+Requisitos: Linux x86_64 con glibc 2.39 o superior (Ubuntu 24.04, Debian 13, Mint 22 o
 más nuevos). El modo VNC necesita systemd.
 
 Instalar
