@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="imagenes/logo.svg" alt="FastVNC" width="96">
+
 # FastVNC
 
 Escritorio remoto para la red local: ve y controla otro equipo desde Windows con video H.264 cifrado con TLS 1.3. Sin cuentas ni servicios en la nube.
